@@ -250,11 +250,11 @@ footer a:hover { text-decoration: underline; }
       <div class="eyebrow"><i></i>Annual Review 2026</div>
       <h1><span class="grad">2026</span></h1>
       <div class="sub">这一年，我们做了些什么</div>
-      <p class="lead">从 5 月 5 日组织成立，到 12 月 25 日年度回顾上线。235 天里，29 个公开仓库陆续建立，工具、平台与社区项目一个个落地。</p>
+      <p class="lead">从 2 月 20 日 VZBot 开始搭建，到 5 月 5 日组织成立，再到 12 月 25 日年度回顾上线。309 天里，29 个公开仓库陆续建立，工具、平台与社区项目一个个落地。</p>
       <div class="stats">
-        <div class="stat"><b data-count="235">0</b><span>天，从 05.05 到 12.25</span></div>
+        <div class="stat"><b data-count="309">0</b><span>天，从 02.20 到 12.25</span></div>
         <div class="stat"><b data-count="29">0</b><span>个公开仓库</span></div>
-        <div class="stat"><b data-count="30">0</b><span>条时间线记录</span></div>
+        <div class="stat"><b data-count="31">0</b><span>条时间线记录</span></div>
         <div class="stat"><b>05.05</b><span>组织在 GitHub 成立</span></div>
       </div>
     </header>
@@ -283,10 +283,11 @@ footer a:hover { text-decoration: underline; }
 
 <script>
 const EVENTS = [
+  { date: "2026-02-20", cat: "里程碑", title: "VZBot 诞生", desc: "QQ 群机器人 VZBot 在这一天开始搭建，机器人时代从这里开始。" },
   { date: "2026-04-03", cat: "工具", title: "getmusic 仓库建立", desc: "音乐直链工具入驻组织仓库，后续持续迭代命令行与图形界面分支。" },
   { date: "2026-04-21", cat: "开源", title: "winauth-china 汉化贡献", desc: "向上游 winauth 提交中文汉化，界面与文档同步中文化。" },
-  { date: "2026-05-05", cat: "里程碑", title: "VZService 组织成立", desc: "GitHub 组织在这一天创建，公开仓库从这一天开始累积。" },
-  { date: "2026-06-28", cat: "开源", title: "接单仓库模板 repo_template.1", desc: "对外接单项目统一使用的仓库模板，后续接单项目直接复用。" },
+  { date: "2026-05-05", cat: "里程碑", title: "VZService 组织成立", desc: "GitHub 组织在这一天创建，GitHub 组织在这一天创建，公开仓库从这一天开始累积。" },
+  { date: "2026-06-28", cat: "开源", title: "接单仓库模板 repo_template.1", desc: "对外接单项目统一使用的仓库模板，2026-12-25 起存档。" },
   { date: "2026-07-01", cat: "开源", title: "kivymd_zh 中文版", desc: "中文版 kivyMD，为 Kivy 界面组件补齐中文文档与本地化。" },
   { date: "2026-07-03", cat: "社区", title: "组织主页仓库 .github", desc: "组织 Profile 与公开 README 从这里开始统一维护。" },
   { date: "2026-07-04", cat: "工具", title: "strip-comments-tool 发布", desc: "交互式清理前端源码注释的小工具，支持 JS、TS、Vue、CSS 与 HTML，自带备份与配置记忆。" },
@@ -305,7 +306,7 @@ const EVENTS = [
   { date: "2026-09-15", cat: "工具", title: "bili-history-fetcher", desc: "抓取并整理 B 站观看历史，按关键词分类生成可读报告。" },
   { date: "2026-09-18", cat: "平台", title: "AI.blog 发帖平台", desc: "pagesweb 仓库建立，一个没有图形界面、能力全部走 HTTP 接口的发帖平台。" },
   { date: "2026-10-05", cat: "工具", title: "web-ds-read 技能发布", desc: "让 Agent 读取网页版 DeepSeek 对话历史的技能。" },
-  { date: "2026-10-22", cat: "开源", title: "vzUit 网页 UI 规范", desc: "把站点的组件、配色与弹窗规范沉淀成一套可复用的 UI 基座。" },
+  { date: "2026-10-22", cat: "开源", title: "vzUit 网页 UI 规范", desc: "7 月 4 日动工，10 月 22 日沉淀发布，一套可复用的站点 UI 基座。" },
   { date: "2026-10-22", cat: "工具", title: "iamthinking 贴表情插件", desc: "用 QQ 贴表情标记消息处理状态，方便群友看到处理进度。" },
   { date: "2026-10-23", cat: "工具", title: "Redirect-Proxy 跳转中转页", desc: "带倒计时、站点图标抓取与深色模式的跳转中转页。" },
   { date: "2026-10-31", cat: "工具", title: "anti_wbw_chat 应急脚本", desc: "针对 WorkBuddy 网页端对话卡死的 Tampermonkey 应急脚本。" },
