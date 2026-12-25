@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2027 新年快乐 · VZService</title>
+<meta name="description" content="VZService 2027 迎新页，新的一年，继续向前。">
+<meta name="theme-color" content="#170406">
+<link rel="icon" type="image/png" href="logo.png">
+<style>
+@font-face {
+  font-family: "SmileySans";
+  src: url("https://vzservice.top/fonts/SmileySans-Oblique.otf.woff2?v=2") format("woff2");
+  font-display: swap;
+}
+:root {
+  --bg: #170406;
+  --bg-2: #2a0709;
+  --ink: #fff7e8;
+  --muted: #e2bfae;
+  --gold: #ffd071;
+  --gold-2: #ffb347;
+  --red: #e0453a;
+  --line: rgba(255, 208, 113, 0.18);
+  --radius: 20px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(1200px 700px at 50% -10%, #4a0c10 0%, var(--bg-2) 38%, var(--bg) 75%);
+  color: var(--ink);
+  font-family: "SmileySans", "Smiley Sans", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+#bg { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+main { position: relative; z-index: 1; }
+.wrap { width: min(100% - 40px, 1080px); margin: 0 auto; }
+.topbar { display: flex; justify-content: space-between; align-items: center; padding: 24px 0; font-size: 14px; color: var(--muted); letter-spacing: 0.08em; }
+.brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font-weight: 700; letter-spacing: 0.04em; }
+.brand-logo { width: 28px; height: 28px; border-radius: 9px; display: block; object-fit: cover; }
+.topbar .year { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; letter-spacing: 0.2em; color: var(--gold); }
+.hero { padding: 46px 0 30px; text-align: center; }
+.eyebrow { display: inline-flex; align-items: center; gap: 10px; padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; letter-spacing: 0.22em; color: var(--gold); background: rgba(255, 208, 113, 0.05); }
+.eyebrow i { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 12px var(--gold); }
+.hero h1 { margin: 26px 0 0; font-size: clamp(96px, 24vw, 260px); line-height: 0.82; letter-spacing: -0.02em; font-weight: 800; background: linear-gradient(180deg, #fff6dd 0%, var(--gold) 45%, var(--gold-2) 78%, #b26a22 100%); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 18px 50px rgba(255, 140, 50, 0.22)); }
+.hero .title { margin: 18px 0 0; font-size: clamp(30px, 6vw, 62px); letter-spacing: 0.12em; }
+.hero .sub { margin: 14px 0 0; color: var(--muted); font-size: clamp(15px, 2.2vw, 19px); letter-spacing: 0.06em; }
+.countdown { display: flex; justify-content: center; gap: 12px; margin: 44px 0 0; flex-wrap: wrap; }
+.cd { min-width: 92px; padding: 16px 14px 12px; border: 1px solid var(--line); border-radius: var(--radius); background: linear-gradient(180deg, rgba(255, 208, 113, 0.10), rgba(255, 208, 113, 0.02)); backdrop-filter: blur(6px); }
+.cd b { display: block; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 34px; line-height: 1.05; color: var(--gold); }
+.cd span { display: block; margin-top: 6px; font-size: 12px; color: var(--muted); letter-spacing: 0.12em; }
+.cd.done { grid-column: 1 / -1; min-width: 0; padding: 14px 26px; color: var(--gold); letter-spacing: 0.1em; }
+.music-dock { position: fixed; right: 20px; bottom: 20px; z-index: 30; display: flex; align-items: center; gap: 10px; padding: 10px 16px; border-radius: 999px; border: 1px solid var(--line); background: rgba(23, 4, 6, 0.78); backdrop-filter: blur(12px); color: var(--ink); font-family: inherit; font-size: 13px; cursor: pointer; transition: transform .2s ease, border-color .2s ease; }
+.music-dock:hover { transform: translateY(-2px); border-color: rgba(255, 208, 113, 0.55); }
+.music-dock .bars { display: inline-flex; align-items: flex-end; gap: 2px; height: 14px; }
+.music-dock .bars i { width: 3px; height: 4px; border-radius: 2px; background: var(--gold); transition: height .2s ease; }
+.music-dock.playing .bars i { animation: eq .9s ease-in-out infinite; }
+.music-dock.playing .bars i:nth-child(2) { animation-delay: .15s; }
+.music-dock.playing .bars i:nth-child(3) { animation-delay: .3s; }
+.music-dock.playing .bars i:nth-child(4) { animation-delay: .45s; }
+@keyframes eq { 0%, 100% { height: 4px; } 50% { height: 14px; } }
+.music-dock .hint { color: var(--gold); animation: pulse 1.6s ease-in-out infinite; }
+@keyframes pulse { 0%, 100% { opacity: .45; } 50% { opacity: 1; } }
+section { padding: 60px 0 0; }
+.section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 22px; }
+.section-head h2 { margin: 0; font-size: clamp(26px, 4vw, 36px); letter-spacing: 0.04em; }
+.section-head p { margin: 0; color: var(--muted); font-size: 14px; }
+.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.card { position: relative; min-height: 190px; padding: 24px; border-radius: var(--radius); border: 1px solid var(--line); background: linear-gradient(160deg, rgba(255, 208, 113, 0.09), rgba(255, 255, 255, 0.015)); overflow: hidden; }
+.card::before { content: ""; position: absolute; inset: 0; background: radial-gradient(320px 180px at 85% 0%, rgba(255, 180, 80, 0.16), transparent 70%); pointer-events: none; }
+.card .no { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; letter-spacing: 0.2em; color: var(--gold); }
+.card h3 { margin: 40px 0 8px; font-size: 22px; letter-spacing: 0.06em; }
+.card p { margin: 0; color: var(--muted); font-size: 14px; }
+.card .shine { position: absolute; left: -40%; top: 0; width: 40%; height: 100%; background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.12), transparent); transform: skewX(-18deg); animation: shine 4.8s ease-in-out infinite; }
+.card:nth-child(2) .shine { animation-delay: 1.6s; }
+.card:nth-child(3) .shine { animation-delay: 3.2s; }
+@keyframes shine { 0%, 60% { left: -50%; } 100% { left: 130%; } }
+.wish { margin: 64px 0 0; padding: 34px 30px; border-radius: var(--radius); border: 1px solid var(--line); background: rgba(255, 208, 113, 0.05); text-align: center; }
+.wish p { margin: 0; font-size: clamp(18px, 2.8vw, 24px); letter-spacing: 0.08em; }
+.wish small { display: block; margin-top: 10px; color: var(--muted); font-size: 13px; letter-spacing: 0.14em; }
+footer { margin: 70px 0 0; padding: 26px 0 100px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap; color: var(--muted); font-size: 13px; }
+footer a { color: var(--gold); text-decoration: none; }
+footer a:hover { text-decoration: underline; }
+@media (max-width: 760px) {
+  .cards { grid-template-columns: 1fr; }
+  .cd { min-width: 76px; padding: 12px 10px 10px; }
+  .cd b { font-size: 26px; }
+  .music-dock { right: 12px; bottom: 12px; padding: 9px 13px; font-size: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .music-dock.playing .bars i, .card .shine, .music-dock .hint { animation: none; }
+  html { scroll-behavior: auto; }
+}
+</style>
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+<main>
+  <div class="wrap">
+    <div class="topbar">
+      <a class="brand" href="https://vzservice.top" target="_blank" rel="noopener"><img class="brand-logo" src="logo.png" alt="VZService">VZService</a>
+      <div class="year">HAPPY NEW YEAR / 2027</div>
+    </div>
+
+    <header class="hero">
+      <div class="eyebrow"><i></i>2027 · 新年快乐</div>
+      <h1>2027</h1>
+      <div class="title">新年快乐</div>
+      <div class="sub">新的一年，继续向前。愿你所念皆如愿，所行皆坦途。</div>
+      <div class="countdown" id="countdown" aria-live="polite"></div>
+    </header>
+
+    <section>
+      <div class="section-head">
+        <h2>项目预告</h2>
+        <p>新功能与限定主题仍在筹备，确定后在这里公布</p>
+      </div>
+      <div class="cards">
+        <div class="card"><span class="shine"></span><div class="no">TEASER 01</div><h3>敬请期待</h3><p>内容筹备中，稍后揭晓。</p></div>
+        <div class="card"><span class="shine"></span><div class="no">TEASER 02</div><h3>敬请期待</h3><p>内容筹备中，稍后揭晓。</p></div>
+        <div class="card"><span class="shine"></span><div class="no">TEASER 03</div><h3>敬请期待</h3><p>内容筹备中，稍后揭晓。</p></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wish">
+        <p>祝你在 2027 年，平安顺遂，万事胜意</p>
+        <small>VZSERVICE · 2027 迎新页</small>
+      </div>
+    </section>
+
+    <footer>
+      <span>VZService · 2027 迎新页</span>
+      <span><a href="https://github.com/VZService" target="_blank" rel="noopener">github.com/VZService</a></span>
+    </footer>
+  </div>
+</main>
+
+<button class="music-dock" id="music" type="button" aria-label="播放恭喜发财">
+  <span class="bars"><i></i><i></i><i></i><i></i></span>
+  <span class="label" id="musicLabel">点击播放《恭喜发财》</span>
+</button>
+
+<script>
+/* 背景金色粒子 */
+(function () {
+  const canvas = document.getElementById("bg");
+  const ctx = canvas.getContext("2d");
+  let W = 0, H = 0, particles = [];
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = canvas.width = Math.floor(innerWidth * dpr);
+    H = canvas.height = Math.floor(innerHeight * dpr);
+    canvas.style.width = innerWidth + "px";
+    canvas.style.height = innerHeight + "px";
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  function make() {
+    const count = Math.min(90, Math.floor(innerWidth / 14));
+    particles = Array.from({ length: count }, () => ({
+      x: Math.random() * innerWidth,
+      y: Math.random() * (innerHeight + 100),
+      r: Math.random() * 1.8 + 0.6,
+      vy: Math.random() * 0.45 + 0.12,
+      vx: (Math.random() - 0.5) * 0.25,
+      a: Math.random() * 0.55 + 0.15,
+      hue: Math.random() < 0.75 ? 42 : 8
+    }));
+  }
+  function draw() {
+    ctx.clearRect(0, 0, innerWidth, innerHeight);
+    for (const p of particles) {
+      p.y -= p.vy;
+      p.x += p.vx;
+      if (p.y < -10) { p.y = innerHeight + 10; p.x = Math.random() * innerWidth; }
+      if (p.x < -10) p.x = innerWidth + 10;
+      if (p.x > innerWidth + 10) p.x = -10;
+      ctx.beginPath();
+      ctx.fillStyle = `hsla(${p.hue}, 90%, 68%, ${p.a})`;
+      ctx.shadowBlur = 10;
+      ctx.shadowColor = `hsla(${p.hue}, 95%, 60%, ${p.a})`;
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    if (!reduce) requestAnimationFrame(draw);
+  }
+  resize(); make(); draw();
+  let t;
+  addEventListener("resize", () => { clearTimeout(t); t = setTimeout(() => { resize(); make(); }, 150); });
+})();
+
+/* 倒计时 */
+(function () {
+  const box = document.getElementById("countdown");
+  const target = new Date(2027, 0, 1, 0, 0, 0).getTime();
+  const units = [["天", 86400000], ["时", 3600000], ["分", 60000], ["秒", 1000]];
+  function pad(n) { return String(n).padStart(2, "0"); }
+  function tick() {
+    const diff = target - Date.now();
+    if (diff <= 0) {
+      box.innerHTML = '<div class="cd done">2027 已经到来，新年快乐</div>';
+      return;
+    }
+    let rest = diff;
+    box.innerHTML = units.map(([label, ms]) => {
+      const v = Math.floor(rest / ms);
+      rest -= v * ms;
+      const text = label === "天" ? String(v) : pad(v);
+      return `<div class="cd"><b>${text}</b><span>${label}</span></div>`;
+    }).join("");
+  }
+  tick();
+  setInterval(tick, 1000);
+})();
+
+/* 《恭喜发财》循环播放，音频使用仓库内的 music.mp3 */
+(function () {
+  const dock = document.getElementById("music");
+  const label = document.getElementById("musicLabel");
+  const audio = new Audio("music.mp3");
+  audio.loop = true;
+  audio.preload = "auto";
+  const SRC = audio.src;
+  let gestureBound = false;
+
+  function setPlaying(on) {
+    dock.classList.toggle("playing", on);
+    label.textContent = on ? "《恭喜发财》循环中" : "点击播放《恭喜发财》";
+  }
+  function play() {
+    const p = audio.play();
+    if (p && p.catch) p.catch(() => { setPlaying(false); waitGesture(); });
+  }
+  function waitGesture() {
+    label.innerHTML = '点击播放《恭喜发财》<span class="hint"> · 点这里</span>';
+    if (gestureBound) return;
+    gestureBound = true;
+    const start = (e) => {
+      if (e.target && e.target.closest && e.target.closest("#music")) return;
+      removeEventListener("pointerdown", start);
+      removeEventListener("keydown", start);
+      gestureBound = false;
+      play();
+    };
+    addEventListener("pointerdown", start);
+    addEventListener("keydown", start);
+  }
+
+  audio.addEventListener("play", () => setPlaying(true));
+  audio.addEventListener("pause", () => setPlaying(false));
+  audio.addEventListener("error", () => {
+    dock.classList.remove("playing");
+    label.textContent = "音乐加载失败，点击重试";
+  });
+
+  dock.addEventListener("click", () => {
+    if (audio.paused) {
+      if (audio.error) { audio.src = SRC + "?t=" + Date.now(); audio.load(); }
+      play();
+    } else {
+      audio.pause();
+    }
+  });
+
+  // 尝试自动播放，被浏览器拦截时等待第一次交互
+  play();
+  setTimeout(() => { if (audio.paused) waitGesture(); }, 300);
+})();
+</script>
+</body>
+</html>
