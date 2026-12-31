@@ -6,7 +6,7 @@
 <title>2027 新年快乐 · VZService</title>
 <meta name="description" content="VZService 2027 迎新页，新的一年，继续向前。">
 <meta name="theme-color" content="#170406">
-<link rel="icon" type="image/png" href="logo.png">
+<link rel="icon" type="image/png" href="logo.png?v=20261231">
 <style>
 @font-face {
   font-family: "SmileySans";
@@ -379,7 +379,7 @@ body.calm .scroll-cue.hidden { opacity: 0; }
 <canvas id="bg" aria-hidden="true"></canvas>
 <div class="glow" id="glow" aria-hidden="true"></div>
 <div class="thaw" id="thaw" aria-hidden="true">
-  <div class="thaw-ice" id="thawIce"><img src="thaw.webp" alt=""></div>
+  <div class="thaw-ice" id="thawIce"><img src="thaw.webp?v=20261231" alt=""></div>
   <div class="thaw-note">大家快跑，他已经开始解冻了</div>
 </div>
 <div class="hourly" id="hourly" aria-live="polite"></div>
@@ -387,7 +387,7 @@ body.calm .scroll-cue.hidden { opacity: 0; }
   <div class="stage">
     <div class="wrap">
       <div class="topbar">
-        <a class="brand" href="https://vzservice.top" target="_blank" rel="noopener"><img class="brand-logo" src="logo.png" alt="VZService">VZService</a>
+        <a class="brand" href="https://vzservice.top" target="_blank" rel="noopener"><img class="brand-logo" src="logo.png?v=20261231" alt="VZService">VZService</a>
         <div class="year">HAPPY NEW YEAR / 2027</div>
       </div>
 
@@ -813,7 +813,7 @@ function hourlyPop(msg) {
 (function () {
   const dock = document.getElementById("music");
   const label = document.getElementById("musicLabel");
-  const audio = new Audio("music.mp3");
+  const audio = new Audio("music.mp3?v=20261231");
   audio.loop = true;
   audio.preload = "auto";
   const SRC = audio.src;
@@ -861,6 +861,13 @@ function hourlyPop(msg) {
   play();
   setTimeout(() => { if (audio.paused) waitGesture(); }, 300);
 })();
+
+/* 本地离线缓存：字体、图片、音乐二次访问直接命中缓存 */
+if ("serviceWorker" in navigator) {
+  addEventListener("load", () => {
+    navigator.serviceWorker.register("sw.js").catch(() => {});
+  });
+}
 </script>
 </body>
 </html>
