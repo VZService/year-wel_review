@@ -46,41 +46,26 @@ body {
 }
 
 /* 春节解冻彩蛋：元旦零点后淡入，随春节进度逐渐解冻 */
-.thaw { position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: 0; visibility: hidden; transition: opacity 1.2s var(--ease-soft), visibility 1.2s; }
-.thaw.on { opacity: 1; visibility: visible; }
+.thaw { position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: 0; visibility: hidden; }
+.thaw.on { opacity: 1; visibility: visible; transition: opacity .8s var(--ease-soft); }
 .thaw-ice {
   --thaw: 0;
-  position: absolute; right: 5%; bottom: 18%;
-  width: min(30vw, 380px); aspect-ratio: 3 / 4;
-  clip-path: polygon(14% 2%, 78% 0%, 98% 16%, 96% 78%, 76% 98%, 18% 96%, 2% 74%, 4% 20%);
-  background: linear-gradient(145deg, rgba(210, 240, 255, 0.44), rgba(120, 190, 235, 0.2) 45%, rgba(230, 248, 255, 0.5));
-  box-shadow: inset 0 0 60px rgba(190, 230, 255, 0.55);
-  opacity: 0.78;
+  position: absolute; right: 3%; bottom: 16%;
+  width: min(36vw, 500px);
   animation: iceFloat 8s var(--ease-soft) infinite;
 }
 .thaw-ice img {
-  width: 100%; height: 100%; display: block; object-fit: cover; object-position: 50% 34%;
-  filter: saturate(calc(0.72 + var(--thaw) * 0.35)) hue-rotate(calc((1 - var(--thaw)) * -12deg)) brightness(0.94);
-  opacity: calc(0.78 + var(--thaw) * 0.22);
+  width: 100%; display: block;
+  filter: saturate(calc(0.82 + var(--thaw) * 0.28)) hue-rotate(calc((1 - var(--thaw)) * -8deg)) brightness(calc(0.9 + var(--thaw) * 0.1));
+  opacity: calc(0.86 + var(--thaw) * 0.14);
 }
-.thaw-ice::before {
-  content: ""; position: absolute; inset: 0; pointer-events: none;
-  background: linear-gradient(118deg, transparent 12%, rgba(255, 255, 255, 0.42) 34%, transparent 48%),
-              radial-gradient(circle at 78% 18%, rgba(255, 255, 255, 0.5), transparent 30%);
-  opacity: calc(0.9 - var(--thaw) * 0.5);
-}
-.thaw-cracks { position: absolute; inset: 0; width: 100%; height: 100%; opacity: calc(0.25 + var(--thaw) * 0.75); }
-.thaw-drip { position: absolute; left: 22%; bottom: -8%; width: 8px; height: 8px; border-radius: 50%; background: rgba(190, 230, 255, 0.8); opacity: calc(var(--thaw) * 0.9); animation: drip 3.4s var(--ease-soft) infinite; }
-.thaw-drip:nth-child(3) { left: 68%; animation-delay: 1.4s; }
 .thaw-note {
-  position: absolute; right: 5%; bottom: 11%;
-  max-width: min(30vw, 380px); text-align: right;
-  color: #d8f2ff; font-size: clamp(13px, 1.5vw, 18px); letter-spacing: 0.08em;
-  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.6);
+  position: absolute; right: 5%; bottom: 9%;
+  max-width: min(36vw, 500px); text-align: right;
+  color: #ffd071; font-size: clamp(14px, 1.6vw, 20px); letter-spacing: 0.08em;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.7);
 }
-.thaw-note small { display: block; margin-top: 4px; font-size: 10px; color: rgba(216, 242, 255, 0.55); letter-spacing: 0.04em; }
 @keyframes iceFloat { 0%, 100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-8px) rotate(-1deg); } }
-@keyframes drip { 0% { transform: translateY(0) scale(1); opacity: 0; } 30% { opacity: 0.8; } 100% { transform: translateY(34px) scale(0.6); opacity: 0; } }
 main { position: relative; z-index: 1; }
 .wrap { width: min(100% - 40px, 1080px); margin: 0 auto; }
 
@@ -361,9 +346,8 @@ body.calm .scroll-cue.hidden { opacity: 0; }
   .lantern-btn { font-size: 13px; padding: 8px 16px; }
   .fortune p { font-size: 14px; }
   .hourly { top: 62px; font-size: 12px; max-width: calc(100% - 24px); white-space: normal; text-align: center; }
-  .thaw-ice { right: -6%; bottom: 2%; width: min(32vw, 130px); opacity: 0.35; }
-  .thaw-note { right: 12px; bottom: 8%; max-width: 62vw; font-size: 11px; }
-  .thaw-note small { font-size: 8px; }
+  .thaw-ice { right: -14%; bottom: 13%; width: min(60vw, 250px); opacity: 0.72; }
+  .thaw-note { right: 12px; bottom: 8%; max-width: 65vw; font-size: 13px; }
   .scroll-cue { bottom: 74px; }
   section { padding: 48px 0 0; }
   .cards { grid-template-columns: 1fr; gap: 12px; }
@@ -395,16 +379,8 @@ body.calm .scroll-cue.hidden { opacity: 0; }
 <canvas id="bg" aria-hidden="true"></canvas>
 <div class="glow" id="glow" aria-hidden="true"></div>
 <div class="thaw" id="thaw" aria-hidden="true">
-  <div class="thaw-ice" id="thawIce">
-    <img src="andy.jpg" alt="">
-    <svg class="thaw-cracks" viewBox="0 0 100 133" preserveAspectRatio="none">
-      <path d="M18 12 L34 28 L28 48 L46 62 M34 28 L52 20 M28 48 L12 56" fill="none" stroke="rgba(255,255,255,.8)" stroke-width="0.8"/>
-      <path d="M82 20 L70 40 L80 58 L64 76 M70 40 L54 44 M80 58 L94 66" fill="none" stroke="rgba(255,255,255,.7)" stroke-width="0.7"/>
-      <path d="M40 118 L52 98 L44 84 L58 70 M52 98 L70 108" fill="none" stroke="rgba(255,255,255,.65)" stroke-width="0.7"/>
-    </svg>
-    <span class="thaw-drip"></span><span class="thaw-drip"></span>
-  </div>
-  <div class="thaw-note">大家快跑，他已经开始解冻了<small>照片：PENG HSIEN-YING / Wikimedia Commons · CC BY-SA 2.0</small></div>
+  <div class="thaw-ice" id="thawIce"><img src="thaw.webp" alt=""></div>
+  <div class="thaw-note">大家快跑，他已经开始解冻了</div>
 </div>
 <div class="hourly" id="hourly" aria-live="polite"></div>
 <main>
